@@ -297,7 +297,7 @@ def attn_backend_wrapper(runner: "ModelRunner", full_attn_backend: "AttentionBac
             )
 
         check_environments()
-        if runner.hybrid_gdn_config is not None and not is_npu():
+        if hybrid_gdn_config(runner.model_config) is not None and not is_npu():
             maybe_set_default_flashinfer_gdn_prefill(runner)
         initialize_linear_attn_config(runner.server_args)
         hybrid_backend_cls = HybridLinearAttnBackend
