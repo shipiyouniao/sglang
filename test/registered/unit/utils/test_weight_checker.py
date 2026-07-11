@@ -130,6 +130,7 @@ class _FakeModelRunner:
         dp_size: int = 1,
         pp_rank: int = 0,
         pp_size: int = 1,
+        attn_dp_size: int | None = None,
     ):
         self.model = model
         self.ps = SimpleNamespace(
@@ -137,6 +138,7 @@ class _FakeModelRunner:
             tp_size=tp_size,
             dp_rank=dp_rank,
             dp_size=dp_size,
+            attn_dp_size=attn_dp_size if attn_dp_size is not None else dp_size,
             pp_rank=pp_rank,
             pp_size=pp_size,
         )
