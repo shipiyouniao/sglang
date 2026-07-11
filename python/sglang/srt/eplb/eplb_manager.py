@@ -149,7 +149,7 @@ class EPLBManager:
 
     def _should_log_expert_location_metadata(self) -> bool:
         return (
-            self._model_runner.tp_rank == 0
+            self._model_runner.ps.tp_rank == 0
             and envs.SGLANG_LOG_EXPERT_LOCATION_METADATA.get()
         )
 
